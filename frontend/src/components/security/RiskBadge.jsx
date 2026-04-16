@@ -1,50 +1,54 @@
 import React from 'react';
 
-const RiskBadge = ({ riskScore = 0, anomalyContext = null }) => {
-  // Determine risk level and label
-  let level = 'low';
+const RiskBadge = ({ riskScore, context }) => {
+  // Determine risk level and styling
+  let riskLevel = 'low';
+  let bgColor = 'bg-green-100';
+  let textColor = 'text-green-800';
+  let borderColor = 'border-green-200';
   let label = 'Protected';
-  let description = 'Normal activity detected';
 
   if (riskScore >= 71) {
-    level = 'high';
+    riskLevel = 'high';
+    bgColor = 'bg-red-100';
+    textColor = 'text-red-800';
+    borderColor = 'border-red-200';
     label = 'Review Needed';
-    description = anomalyContext 
-      ? `Unusual: ${anomalyContext}`
-      : 'High-risk activity detected';
   } else if (riskScore >= 31) {
-    level = 'medium';
-    label = 'Attention';
-    description = anomalyContext 
-      ? `Caution: ${anomalyContext}`
-      : 'Moderate-risk activity detected';
+    riskLevel = 'medium';
+    bgColor = 'bg-amber-100';
+    textColor = 'text-amber-800';
+    borderColor = 'border-amber-200';
+    label = 'Caution Advised';
   }
 
-  // Get color classes based on risk level
-  const getBadgeClasses = () => {
-    switch (level) {
-      case 'high':
-        return 'bg-red-100 text-red-800 border-red-200';
-      case 'medium':
-        return 'bg-amber-100 text-amber-800 border-amber-200';
+  // Generate intent-based tooltip text
+  const getTooltipText = () => {
+    if (!context) return 'Normal activity detected';
+    
+    const { anomalyType, amount, time, historicalBaseline } = context;
+    
+    switch(anomalyType) {
+      case 'round_number_night_owl':
+        return `Unusual round amount (${amount}) at ${time}. You usually send non-round amounts during daytime hours.`;
+      case 'otp_distress':
+        return `OTP entered unusually fast. May indicate rushed/coerced action.`;
+      case 'new_beneficiary_high_amount':
+        return `First-time transfer to this recipient with high amount. Verify recipient details.`;
+      case 'legitimate_urgent_withdrawal':
+        return `Urgent withdrawal detected. Fast-track verification available.`;
       default:
-        return 'bg-green-100 text-green-800 border-green-200';
+        return 'Activity aligns with your typical behavior';
     }
   };
 
   return (
-    <div className="inline-flex flex-col items-start">
-      <span 
-        className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border ${getBadgeClasses()}`}
-        title={description}
-      >
-        {label}
-      </span>
-      {level !== 'low' && (
-        <span className="mt-1 text-xs text-gray-500 max-w-xs break-words">
-          {description}
-        </span>
-      )}
+    <div 
+      className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium ${bgColor} ${textColor} ${borderColor}`}
+      title={getTooltipText()}
+    >
+      <span className="h-2 w-2 rounded-full bg-current mr-2"></span>
+      {label}
     </div>
   );
 };
