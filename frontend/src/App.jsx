@@ -9,11 +9,13 @@ import ConsentPage from './pages/onboarding/ConsentPage';
 
 // Dashboard & Wealth
 import MainDashboard from './pages/dashboard/MainDashboard';
+import WealthGoals from './pages/wealth/WealthGoals';
 
 // Security Pages
 import JudgeAuditDashboard from './pages/security/JudgeAuditDashboard';
+import SecurityCenter from './pages/security/SecurityCenter';
 
-// Settings Pages (to be implemented next)
+// Settings Pages
 import DeviceTrust from './pages/settings/DeviceTrust';
 import SessionSettings from './pages/settings/SessionSettings';
 
@@ -27,7 +29,6 @@ const App = () => {
   const [showTutorial, setShowTutorial] = React.useState(false);
 
   React.useEffect(() => {
-    // Show tutorial on first visit (in real app, check localStorage)
     const hasSeenTutorial = localStorage.getItem('hasSeenTutorial');
     if (!hasSeenTutorial) {
       setShowTutorial(true);
@@ -61,6 +62,7 @@ const App = () => {
               </Layout>
             } 
           />
+
           <Route 
             path="/dashboard" 
             element={
@@ -73,6 +75,7 @@ const App = () => {
               </Layout>
             } 
           />
+
           <Route 
             path="/judge-audit" 
             element={
@@ -85,6 +88,34 @@ const App = () => {
               </Layout>
             } 
           />
+
+          <Route 
+            path="/security" 
+            element={
+              <Layout>
+                <>
+                  <SecurityCenter />
+                  <Footer />
+                  <DemoModeToggle onEnableDemoMode={() => {}} />
+                </>
+              </Layout>
+            } 
+          />
+
+          <Route 
+            path="/wealth/goals" 
+            element={
+              <Layout>
+                <>
+                  <WealthGoals />
+                  <Footer />
+                  <DemoModeToggle onEnableDemoMode={() => {}} />
+                </>
+              </Layout>
+            } 
+          />
+
+          {/* Settings */}
           <Route 
             path="/settings/device-trust" 
             element={
@@ -97,6 +128,7 @@ const App = () => {
               </Layout>
             } 
           />
+
           <Route 
             path="/settings/session" 
             element={

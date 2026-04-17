@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ClockIcon, EyeIcon, SwitchHorizontalIcon } from '@heroicons/react/24/outline';
+import { ClockIcon, EyeIcon, ArrowRightOnRectangleIcon } from '@heroicons/react/24/outline';
 import { useTranslation } from 'react-i18next';
 
 const SessionSettings = () => {
@@ -108,7 +108,7 @@ const SessionSettings = () => {
                       onClick={() => endSession(session.id)}
                       className="inline-flex items-center px-3 py-1.5 border border-gray-300 text-xs font-medium rounded-md text-gray-700 hover:bg-gray-50"
                     >
-                      <SwitchHorizontalIcon className="-ml-0.5 mr-1 h-4 w-4" aria-hidden="true" />
+                      <ArrowRightOnRectangleIcon className="-ml-0.5 mr-1 h-4 w-4" aria-hidden="true" />
                       {t('settings.session.endSession')}
                     </button>
                   )}

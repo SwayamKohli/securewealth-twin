@@ -8,7 +8,7 @@ const Footer = () => {
           <p className="text-sm text-gray-500">
             © 2026 Punjab & Sind Bank. SecureWealth Twin – PSB Suraksha Manthan 2026.
           </p>
-          <p className p className="mt-2 md:mt-0 text-xs text-gray-400">
+          <p className="mt-2 md:mt-0 text-xs text-gray-400">
             Trust is the Real Product
           </p>
         </div>
