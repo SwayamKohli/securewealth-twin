@@ -1,6 +1,9 @@
 {
   "common": {
-    "welcome": "Welcome back, {{name}}!"
+    "welcome": "Welcome back, {{name}}!",
+    "protected": "Protected",
+    "current": "Current",
+    "revoke": "Revoke Access"
   },
   "dashboard": {
     "netWorth": "Your wealth is growing securely. Current net worth: ₹{{amount}}",
@@ -17,6 +20,29 @@
     "callSupport": "Connecting to PSB Security Team...",
     "pauseTransaction": "Transaction paused for 10 minutes.",
     "proceedAnyway": "Proceeding with Fast-Track Verification..."
+  },
+  "settings": {
+    "deviceTrust": {
+      "title": "Device Trust Management",
+      "description": "Manage which devices can access your account. Only trusted devices can perform sensitive actions.",
+      "current": "Current",
+      "untrusted": "Untrusted",
+      "revoke": "Revoke",
+      "infoTitle": "Why This Matters",
+      "infoText": "Device trust is critical for preventing account takeovers. New devices require additional verification."
+    },
+    "session": {
+      "title": "Session Intelligence",
+      "description": "View and manage your active sessions. Control behavioral tracking for fraud prevention.",
+      "behavioralTracking": "Behavioral Metadata Collection",
+      "behavioralDescription": "Allows us to detect coercion, rushed actions, and unusual patterns for your protection.",
+      "activeSessions": "Active Sessions",
+      "activeSince": "Active since",
+      "currentSession": "Current Session",
+      "endSession": "End Session",
+      "warningTitle": "Important",
+      "warningText": "Disabling behavioral tracking reduces fraud protection. We recommend keeping it enabled."
+    }
   },
   "tutorial": {
     "slide1": {
