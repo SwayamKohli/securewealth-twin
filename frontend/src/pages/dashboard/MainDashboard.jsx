@@ -1,55 +1,72 @@
-// frontend/src/pages/dashboard/MainDashboard.jsx
 import React, { useState, useEffect } from 'react';
 import { ShieldCheckIcon, ArrowTrendingUpIcon, ClockIcon, UserCircleIcon } from '@heroicons/react/24/outline';
+import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+
+// Components
 import RiskBadge from '../../components/security/RiskBadge';
-import AdaptiveInterventionModal from '../../components/security/AdaptiveInterventionModal';
+import NetWorthCard from '../../components/wealth/NetWorthCard';
+import GoalCard from '../../components/wealth/GoalCard';
+import PortfolioChart from '../../components/wealth/PortfolioChart';
 
 const MainDashboard = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
-  // Mock user data
+  // State for user profile and security context
   const [userProfile, setUserProfile] = useState({
     name: 'Rajesh Kumar',
     netWorth: 1250000,
     savings: 450000,
     investments: 800000,
-    securityStatus: {
-      riskScore: 85,
-      context: {
-        anomalyType: 'round_number_night_owl',
-        amount: '₹50,000',
-        time: '2:15 AM',
-        historicalBaseline: 'non_round_7am_10pm'
+    goals: [
+      { 
+        id: 'goal-1', 
+        name: t('wealth.goals.education'), 
+        targetAmount: 2000000, 
+        currentAmount: 750000, 
+        deadline: 'Dec 2028', 
+        status: 'active' 
+      },
+      { 
+        id: 'goal-2', 
+        name: t('wealth.goals.home'), 
+        targetAmount: 5000000, 
+        currentAmount: 1200000, 
+        deadline: 'Jun 2030', 
+        status: 'active' 
       }
+    ],
+    portfolio: [
+      { name: t('wealth.assets.equity'), value: 500000, total: 1250000 },
+      { name: t('wealth.assets.fd'), value: 400000, total: 1250000 },
+      { name: t('wealth.assets.gold'), value: 250000, total: 1250000 },
+      { name: t('wealth.assets.cash'), value: 100000, total: 1250000 }
+    ]
+  });
+
+  const [securityContext, setSecurityContext] = useState({
+    riskScore: 25, // Default: Low risk
+    context: {
+      anomalyType: 'legitimate_urgent_withdrawal',
+      amount: '₹2,00,000',
+      time: '11:00 AM',
+      historicalBaseline: 'high_liquidity_user'
     }
   });
 
-  const [showInterventionModal, setShowInterventionModal] = useState(false);
-
+  // Listen for demo scenario changes from DemoModeToggle
   useEffect(() => {
-    if (userProfile.securityStatus.riskScore >= 71) {
-      const timer = setTimeout(() => {
-        setShowInterventionModal(true);
-      }, 2000);
-      return () => clearTimeout(timer);
-    }
-  }, [userProfile.securityStatus.riskScore]);
+    const handleDemoScenario = (event) => {
+      setSecurityContext({
+        riskScore: event.detail.riskContext.anomalyType === 'legitimate_urgent_withdrawal' ? 25 : 85,
+        context: event.detail.riskContext
+      });
+    };
 
-  const handleCallSupport = () => {
-    alert(t('alerts.callSupport'));
-    setShowInterventionModal(false);
-  };
-
-  const handlePauseTransaction = () => {
-    alert(t('alerts.pauseTransaction'));
-    setShowInterventionModal(false);
-  };
-
-  const handleProceedAnyway = () => {
-    alert(t('alerts.proceedAnyway'));
-    setShowInterventionModal(false);
-  };
+    window.addEventListener('demoScenarioChanged', handleDemoScenario);
+    return () => window.removeEventListener('demoScenarioChanged', handleDemoScenario);
+  }, []);
 
   return (
     <div className="space-y-6">
@@ -59,7 +76,7 @@ const MainDashboard = () => {
           {t('common.welcome', { name: userProfile.name })}
         </h1>
         <p className="mt-1 text-sm text-gray-600">
-          {t('dashboard.netWorth', { amount: userProfile.netWorth.toLocaleString() })}
+          {t('common.netWorth', { amount: userProfile.netWorth.toLocaleString() })}
         </p>
       </div>
 
@@ -69,113 +86,67 @@ const MainDashboard = () => {
           <div className="flex items-center space-x-3">
             <ShieldCheckIcon className="h-6 w-6 text-blue-600" aria-hidden="true" />
             <div>
-              <h3 className="text-sm font-medium text-blue-800">
-                {t('dashboard.securityStatus')}
-              </h3>
+              <h3 className="text-sm font-medium text-blue-800">{t('common.securityStatus')}</h3>
               <RiskBadge 
-                riskScore={userProfile.securityStatus.riskScore}
-                context={userProfile.securityStatus.context}
+                riskScore={securityContext.riskScore}
+                context={securityContext.context}
               />
             </div>
           </div>
-          <button
-            onClick={() => setShowInterventionModal(true)}
+          <Link
+            to="/security"
             className="text-sm text-blue-600 hover:text-blue-800 font-medium"
           >
-            {t('dashboard.viewDetails')}
-          </button>
+            {t('common.viewDetails')}
+          </Link>
         </div>
       </div>
 
       {/* Net Worth Overview */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        
-        {/* Savings Card */}
-        <div className="bg-white overflow-hidden shadow rounded-lg">
-          <div className="px-4 py-5 sm:p-6">
-            <div className="flex items-center">
-              <div className="flex-shrink-0 bg-green-100 rounded-md p-3">
-                <ArrowTrendingUpIcon className="h-6 w-6 text-green-600" aria-hidden="true" />
-              </div>
-              <div className="ml-5 w-0 flex-1">
-                <dl>
-                  <dt className="text-sm font-medium text-gray-500 truncate">
-                    {t('dashboard.savings')}
-                  </dt>
-                  <dd className="flex items-baseline">
-                    <div className="text-lg font-semibold text-gray-900">
-                      ₹{userProfile.savings.toLocaleString()}
-                    </div>
-                  </dd>
-                </dl>
-              </div>
-            </div>
-          </div>
-        </div>
+        <NetWorthCard 
+          title={t('wealth.cards.savings')} 
+          amount={userProfile.savings} 
+        />
+        <NetWorthCard 
+          title={t('wealth.cards.investments')} 
+          amount={userProfile.investments} 
+        />
+        <NetWorthCard 
+          title={t('wealth.cards.netWorth')} 
+          amount={userProfile.netWorth} 
+          change={2.5} 
+          changeType="positive" 
+        />
+      </div>
 
-        {/* Investments Card */}
-        <div className="bg-white overflow-hidden shadow rounded-lg">
-          <div className="px-4 py-5 sm:p-6">
-            <div className="flex items-center">
-              <div className="flex-shrink-0 bg-purple-100 rounded-md p-3">
-                <UserCircleIcon className="h-6 w-6 text-purple-600" aria-hidden="true" />
-              </div>
-              <div className="ml-5 w-0 flex-1">
-                <dl>
-                  <dt className="text-sm font-medium text-gray-500 truncate">
-                    {t('dashboard.investments')}
-                  </dt>
-                  <dd className="flex items-baseline">
-                    <div className="text-lg font-semibold text-gray-900">
-                      ₹{userProfile.investments.toLocaleString()}
-                    </div>
-                  </dd>
-                </dl>
-              </div>
-            </div>
-          </div>
+      {/* Goals Section */}
+      <div>
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-lg font-semibold text-gray-900">{t('wealth.goals.title')}</h2>
+          <Link to="/wealth/goals" className="text-sm text-blue-600 hover:text-blue-800">
+            {t('common.viewAll')}
+          </Link>
         </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {userProfile.goals.map(goal => (
+            <GoalCard key={goal.id} goal={goal} />
+          ))}
+        </div>
+      </div>
 
-        {/* Recent Activity Card */}
-        <div className="bg-white overflow-hidden shadow rounded-lg">
-          <div className="px-4 py-5 sm:p-6">
-            <div className="flex items-center">
-              <div className="flex-shrink-0 bg-amber-100 rounded-md p-3">
-                <ClockIcon className="h-6 w-6 text-amber-600" aria-hidden="true" />
-              </div>
-              <div className="ml-5 w-0 flex-1">
-                <dl>
-                  <dt className="text-sm font-medium text-gray-500 truncate">
-                    {t('dashboard.recentActivity')}
-                  </dt>
-                  <dd className="flex items-baseline">
-                    <div className="text-lg font-semibold text-gray-900">
-                      {t('dashboard.transferAttempt')}
-                    </div>
-                  </dd>
-                </dl>
-              </div>
-            </div>
-          </div>
-        </div>
+      {/* Portfolio Chart */}
+      <div>
+        <h2 className="text-lg font-semibold text-gray-900 mb-4">{t('wealth.portfolio.title')}</h2>
+        <PortfolioChart data={userProfile.portfolio} />
       </div>
 
       {/* Trust Message */}
       <div className="bg-white border border-gray-200 rounded-lg p-4">
         <p className="text-sm text-gray-700">
-          <strong>{t('dashboard.trustTitle')}</strong> {t('dashboard.trustMessage')}
+          <strong>{t('common.trustMessage')}</strong>
         </p>
       </div>
-
-      {/* Adaptive Intervention Modal */}
-      <AdaptiveInterventionModal
-        isOpen={showInterventionModal}
-        onClose={() => setShowInterventionModal(false)}
-        onCallSupport={handleCallSupport}
-        onPauseTransaction={handlePauseTransaction}
-        onProceedAnyway={handleProceedAnyway}
-        riskContext={userProfile.securityStatus.context}
-      />
     </div>
   );
 };

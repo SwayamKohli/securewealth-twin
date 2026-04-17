@@ -3,7 +3,9 @@
     "welcome": "Welcome back, {{name}}!",
     "protected": "Protected",
     "current": "Current",
-    "revoke": "Revoke Access"
+    "revoke": "Revoke Access",
+    "viewDetails": "View Details",
+    "viewAll": "View All"
   },
   "dashboard": {
     "netWorth": "Your wealth is growing securely. Current net worth: ₹{{amount}}",
@@ -42,6 +44,27 @@
       "endSession": "End Session",
       "warningTitle": "Important",
       "warningText": "Disabling behavioral tracking reduces fraud protection. We recommend keeping it enabled."
+    }
+  },
+  "wealth": {
+    "goals": {
+      "title": "Your Financial Goals",
+      "education": "Child Education",
+      "home": "Home Purchase"
+    },
+    "cards": {
+      "savings": "Savings",
+      "investments": "Investments",
+      "netWorth": "Total Net Worth"
+    },
+    "portfolio": {
+      "title": "Portfolio Allocation"
+    },
+    "assets": {
+      "equity": "Equity",
+      "fd": "Fixed Deposits",
+      "gold": "Gold",
+      "cash": "Cash"
     }
   },
   "tutorial": {
