@@ -1,0 +1,76 @@
+{
+  "common": {
+    "welcome": "Welcome back, {{name}}!"
+  },
+  "dashboard": {
+    "netWorth": "Your wealth is growing securely. Current net worth: ₹{{amount}}",
+    "securityStatus": "Security Status",
+    "viewDetails": "View Details",
+    "savings": "Savings",
+    "investments": "Investments",
+    "recentActivity": "Recent Activity",
+    "transferAttempt": "Transfer Attempt",
+    "trustTitle": "Trust is the Real Product.",
+    "trustMessage": "We protect your wealth by understanding your intent—not just blocking actions."
+  },
+  "alerts": {
+    "callSupport": "Connecting to PSB Security Team...",
+    "pauseTransaction": "Transaction paused for 10 minutes.",
+    "proceedAnyway": "Proceeding with Fast-Track Verification..."
+  },
+  "tutorial": {
+    "slide1": {
+      "title": "Welcome to SecureWealth Twin",
+      "content": "We don't just secure your account—we understand what you're trying to do.\nOur system detects unusual patterns like round-number transfers, late-night activity, or rushed actions—so you're protected without friction."
+    },
+    "slide2": {
+      "title": "How We Protect You",
+      "content": "• Round Numbers: Fraudsters love ₹50,000—not ₹47,892. We flag unusual round amounts.\n• Night Owl Activity: Transfers at 2 AM? We check if that's normal for you.\n• OTP Distress: Entered OTP in under 2 seconds? Might mean you're being rushed."
+    },
+    "slide3": {
+      "title": "You're in Control",
+      "content": "If something feels off:\n• Tap \"Pause Transaction\"—we'll hold it for 10 minutes.\n• Use \"One-Tap Call\" to reach our security team instantly.\nNo judgment. Just safety."
+    },
+    "slide4": {
+      "title": "Urgent Needs? We Get It.",
+      "content": "Need to liquidate funds fast?\nUse Fast-Track Verification (biometric auth) to skip cooling periods.\nSecurity shouldn't block real life."
+    }
+  },
+  "security": {
+    "intervention": {
+      "header": "We Noticed Something Unusual",
+      "body": "This transfer seems out of pattern:",
+      "callSupport": "Call Support",
+      "pauseTransaction": "Pause Transaction",
+      "proceedAnyway": "Proceed Anyway"
+    },
+    "riskBadge": {
+      "tooltip": {
+        "round_number_night_owl": "Unusual round amount ({{amount}}) at {{time}}. You usually send non-round amounts during daytime hours.",
+        "otp_distress": "OTP entered unusually fast. May indicate rushed/coerced action.",
+        "new_beneficiary_high_amount": "First-time transfer to this recipient with high amount. Verify recipient details.",
+        "legitimate_urgent_withdrawal": "Urgent withdrawal detected. Fast-track verification available."
+      }
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in to SecureWealth Twin",
+      "email": "Email address",
+      "password": "Password",
+      "deviceTrusted": "Trusted Device",
+      "deviceNew": "New Device",
+      "trustDevice": "Trust this device",
+      "signIn": "Sign in"
+    },
+    "consent": {
+      "title": "Behavioral Security Consent",
+      "whyNeeded": "Why We Need This",
+      "whyText": "To protect you from fraud, we analyze behavioral signals like:",
+      "dataSafe": "Your Data Is Safe",
+      "safeText": "• All data is anonymized for AI training\n• Never shared with third parties\n• You can withdraw consent anytime in Settings",
+      "consentText": "I understand and consent to behavioral metadata collection for fraud prevention.",
+      "continue": "Continue to Dashboard"
+    }
+  }
+}

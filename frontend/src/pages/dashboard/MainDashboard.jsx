@@ -1,11 +1,14 @@
 // frontend/src/pages/dashboard/MainDashboard.jsx
 import React, { useState, useEffect } from 'react';
 import { ShieldCheckIcon, ArrowTrendingUpIcon, ClockIcon, UserCircleIcon } from '@heroicons/react/24/outline';
+import { useTranslation } from 'react-i18next';
 import RiskBadge from '../../components/security/RiskBadge';
 import AdaptiveInterventionModal from '../../components/security/AdaptiveInterventionModal';
 
 const MainDashboard = () => {
-  // Mock user data (in real app, this comes from /api/user/profile)
+  const { t } = useTranslation();
+
+  // Mock user data
   const [userProfile, setUserProfile] = useState({
     name: 'Rajesh Kumar',
     netWorth: 1250000,
@@ -24,29 +27,27 @@ const MainDashboard = () => {
 
   const [showInterventionModal, setShowInterventionModal] = useState(false);
 
-  // Simulate high-risk transaction detection on load
   useEffect(() => {
     if (userProfile.securityStatus.riskScore >= 71) {
       const timer = setTimeout(() => {
         setShowInterventionModal(true);
-      }, 2000); // Show modal after 2 seconds for demo effect
+      }, 2000);
       return () => clearTimeout(timer);
     }
   }, [userProfile.securityStatus.riskScore]);
 
-  // Mock handlers for intervention actions
   const handleCallSupport = () => {
-    alert('Connecting to PSB Security Team...');
+    alert(t('alerts.callSupport'));
     setShowInterventionModal(false);
   };
 
   const handlePauseTransaction = () => {
-    alert('Transaction paused for 10 minutes.');
+    alert(t('alerts.pauseTransaction'));
     setShowInterventionModal(false);
   };
 
   const handleProceedAnyway = () => {
-    alert('Proceeding with Fast-Track Verification...');
+    alert(t('alerts.proceedAnyway'));
     setShowInterventionModal(false);
   };
 
@@ -54,9 +55,11 @@ const MainDashboard = () => {
     <div className="space-y-6">
       {/* Welcome Header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Welcome back, {userProfile.name}!</h1>
+        <h1 className="text-2xl font-bold text-gray-900">
+          {t('common.welcome', { name: userProfile.name })}
+        </h1>
         <p className="mt-1 text-sm text-gray-600">
-          Your wealth is growing securely. Current net worth: ₹{userProfile.netWorth.toLocaleString()}
+          {t('dashboard.netWorth', { amount: userProfile.netWorth.toLocaleString() })}
         </p>
       </div>
 
@@ -66,7 +69,9 @@ const MainDashboard = () => {
           <div className="flex items-center space-x-3">
             <ShieldCheckIcon className="h-6 w-6 text-blue-600" aria-hidden="true" />
             <div>
-              <h3 className="text-sm font-medium text-blue-800">Security Status</h3>
+              <h3 className="text-sm font-medium text-blue-800">
+                {t('dashboard.securityStatus')}
+              </h3>
               <RiskBadge 
                 riskScore={userProfile.securityStatus.riskScore}
                 context={userProfile.securityStatus.context}
@@ -77,13 +82,14 @@ const MainDashboard = () => {
             onClick={() => setShowInterventionModal(true)}
             className="text-sm text-blue-600 hover:text-blue-800 font-medium"
           >
-            View Details
+            {t('dashboard.viewDetails')}
           </button>
         </div>
       </div>
 
       {/* Net Worth Overview */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        
         {/* Savings Card */}
         <div className="bg-white overflow-hidden shadow rounded-lg">
           <div className="px-4 py-5 sm:p-6">
@@ -93,7 +99,9 @@ const MainDashboard = () => {
               </div>
               <div className="ml-5 w-0 flex-1">
                 <dl>
-                  <dt className="text-sm font-medium text-gray-500 truncate">Savings</dt>
+                  <dt className="text-sm font-medium text-gray-500 truncate">
+                    {t('dashboard.savings')}
+                  </dt>
                   <dd className="flex items-baseline">
                     <div className="text-lg font-semibold text-gray-900">
                       ₹{userProfile.savings.toLocaleString()}
@@ -114,7 +122,9 @@ const MainDashboard = () => {
               </div>
               <div className="ml-5 w-0 flex-1">
                 <dl>
-                  <dt className="text-sm font-medium text-gray-500 truncate">Investments</dt>
+                  <dt className="text-sm font-medium text-gray-500 truncate">
+                    {t('dashboard.investments')}
+                  </dt>
                   <dd className="flex items-baseline">
                     <div className="text-lg font-semibold text-gray-900">
                       ₹{userProfile.investments.toLocaleString()}
@@ -135,10 +145,12 @@ const MainDashboard = () => {
               </div>
               <div className="ml-5 w-0 flex-1">
                 <dl>
-                  <dt className="text-sm font-medium text-gray-500 truncate">Recent Activity</dt>
+                  <dt className="text-sm font-medium text-gray-500 truncate">
+                    {t('dashboard.recentActivity')}
+                  </dt>
                   <dd className="flex items-baseline">
                     <div className="text-lg font-semibold text-gray-900">
-                      Transfer Attempt
+                      {t('dashboard.transferAttempt')}
                     </div>
                   </dd>
                 </dl>
@@ -151,7 +163,7 @@ const MainDashboard = () => {
       {/* Trust Message */}
       <div className="bg-white border border-gray-200 rounded-lg p-4">
         <p className="text-sm text-gray-700">
-          <strong>Trust is the Real Product.</strong> We protect your wealth by understanding your intent—not just blocking actions.
+          <strong>{t('dashboard.trustTitle')}</strong> {t('dashboard.trustMessage')}
         </p>
       </div>
 

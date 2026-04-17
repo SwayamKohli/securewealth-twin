@@ -1,6 +1,7 @@
 import React from 'react';
 import { Bars3Icon, XMarkIcon, GlobeAltIcon } from '@heroicons/react/24/outline';
 import { Link } from 'react-router-dom';
+import i18n from '../../i18n/i18n';
 
 const Header = ({ onToggleSidebar, isSidebarOpen }) => {
   return (
@@ -22,11 +23,15 @@ const Header = ({ onToggleSidebar, isSidebarOpen }) => {
         <div className="flex items-center space-x-4">
           {/* Language Toggle */}
           <button
+            onClick={() => {
+              const current = i18n.language;
+              i18n.changeLanguage(current === 'en' ? 'hi' : 'en');
+            }}
             className="inline-flex items-center text-sm text-gray-700 hover:text-gray-900"
             aria-label="Switch language"
           >
             <GlobeAltIcon className="h-5 w-5 mr-1" aria-hidden="true" />
-            EN / HI
+            {i18n.language === 'en' ? 'EN / HI' : 'हिं / EN'}
           </button>
 
           {/* Mobile Menu Button */}
