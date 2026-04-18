@@ -1,3 +1,21 @@
+#my files
+config.py
+.github
+generate_data.py
+
+#python cache
+__pycache__/
+
+#extra md files
+approach.md
+PROGRESS.md
+phase1_summary.md
+notes.md
+
+#doc files
+*.doc
+*.docx
+
 # Dependencies
 node_modules/
 package-lock.json
