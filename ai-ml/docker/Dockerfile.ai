@@ -1,0 +1,49 @@
+FROM python:3.13-slim-bookworm
+
+LABEL maintainer="Ayush"
+LABEL description="SecureWealth Twin — Anomaly Detection & Wealth Brain Service"
+
+# gcc for scikit-learn C extensions — purged after install
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        gcc \
+        build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY ai-ml/requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+COPY ai-ml/services/           ./services/
+COPY ai-ml/anomaly-detection/  ./anomaly-detection/
+COPY ai-ml/wealth-brain/       ./wealth-brain/
+COPY ai-ml/mongodb/            ./mongodb/
+
+# pre-trained
+COPY ai-ml/models/anomaly_model.pkl   ./models/anomaly_model.pkl
+COPY ai-ml/models/scaler.pkl          ./models/scaler.pkl
+COPY ai-ml/models/user_baselines.pkl  ./models/user_baselines.pkl
+COPY ai-ml/models/user_stats.pkl      ./models/user_stats.pkl
+COPY ai-ml/models/model_meta.json     ./models/model_meta.json
+
+COPY ai-ml/seed_users.py ./seed_users.py
+
+COPY ai-ml/docker/start.sh ./start.sh
+RUN chmod +x ./start.sh
+
+
+RUN useradd --create-home --shell /bin/bash appuser
+USER appuser
+
+
+EXPOSE 8001
+EXPOSE 8002
+
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')" || exit 1
+
+
+# Start wealth_service (8001) + recommendation_engine (8002)
+CMD ["./start.sh"]

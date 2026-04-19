@@ -130,13 +130,3 @@ flagged for it.
 
 Monthly retraining on fresh sanitized data keeps the detection threshold calibrated as patterns
 evolve.
-
----
-
-## 8. What's Next (Phase 2)
-
-- Per-user behavioral baselines replacing global thresholds
-- Velocity features: multiple transactions in a short window, even if each looks clean individually
-- Graph signals: is the recipient new to the entire network, or just new to this user?
-- FastAPI integration for <200ms inference latency
-- Feedback loop: confirmed fraud cases feed back into retraining

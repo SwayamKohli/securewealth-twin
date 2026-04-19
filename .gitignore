@@ -2,6 +2,7 @@
 config.py
 .github
 generate_data.py
+debug.py
 
 #python cache
 __pycache__/
@@ -11,6 +12,11 @@ approach.md
 PROGRESS.md
 phase1_summary.md
 notes.md
+behavioral_thresholds.md
+detailed_summary.md
+PSB .md
+risk_matrix_design.md
+WORK_SUMMARY.md
 
 #doc files
 *.doc
