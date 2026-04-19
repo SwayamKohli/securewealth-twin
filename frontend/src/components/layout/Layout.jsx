@@ -16,6 +16,7 @@ const Layout = ({ children }) => {
     { name: 'Dashboard', href: '/dashboard', icon: HomeIcon },
     { name: 'Wealth Goals', href: '/wealth/goals', icon: ChartBarIcon },
     { name: 'Security Center', href: '/security', icon: ShieldCheckIcon },
+    { name: 'Phishing Scanner', href: '/security/phishing-scanner', icon: DocumentTextIcon },
     { name: 'Audit Trail', href: '/judge-audit', icon: DocumentTextIcon },
     { name: 'Settings', href: '/settings/device-trust', icon: Cog6ToothIcon },
   ];

@@ -14,6 +14,7 @@ import WealthGoals from './pages/wealth/WealthGoals';
 // Security Pages
 import JudgeAuditDashboard from './pages/security/JudgeAuditDashboard';
 import SecurityCenter from './pages/security/SecurityCenter';
+import PhishingScanner from './pages/security/PhishingScanner';
 
 // Settings Pages
 import DeviceTrust from './pages/settings/DeviceTrust';
@@ -50,6 +51,7 @@ const App = () => {
           <Route path="/onboarding/consent" element={<ConsentPage />} />
           
           {/* Protected Routes */}
+          {/* Dashboard */}
           <Route 
             path="/" 
             element={
@@ -76,19 +78,7 @@ const App = () => {
             } 
           />
 
-          <Route 
-            path="/judge-audit" 
-            element={
-              <Layout>
-                <>
-                  <JudgeAuditDashboard />
-                  <Footer />
-                  <DemoModeToggle onEnableDemoMode={() => {}} />
-                </>
-              </Layout>
-            } 
-          />
-
+          {/* Security */}
           <Route 
             path="/security" 
             element={
@@ -102,6 +92,33 @@ const App = () => {
             } 
           />
 
+          <Route 
+            path="/security/phishing-scanner" 
+            element={
+              <Layout>
+                <>
+                  <PhishingScanner />
+                  <Footer />
+                  <DemoModeToggle onEnableDemoMode={() => {}} />
+                </>
+              </Layout>
+            } 
+          />
+
+          <Route 
+            path="/judge-audit" 
+            element={
+              <Layout>
+                <>
+                  <JudgeAuditDashboard />
+                  <Footer />
+                  <DemoModeToggle onEnableDemoMode={() => {}} />
+                </>
+              </Layout>
+            } 
+          />
+
+          {/* Wealth */}
           <Route 
             path="/wealth/goals" 
             element={
@@ -143,7 +160,6 @@ const App = () => {
           />
         </Routes>
 
-        {/* Tutorial Modal */}
         <InteractiveTutorial 
           isOpen={showTutorial} 
           onComplete={handleTutorialComplete} 

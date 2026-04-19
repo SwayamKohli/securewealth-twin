@@ -14,6 +14,7 @@ const navigation = [
   { name: 'Dashboard', href: '/dashboard', icon: HomeIcon },
   { name: 'Wealth Goals', href: '/wealth/goals', icon: ChartBarIcon },
   { name: 'Security Center', href: '/security', icon: ShieldCheckIcon },
+  { name: 'Phishing Scanner', href: '/security/phishing-scanner', icon: DocumentTextIcon },
   { name: 'Audit Trail', href: '/judge-audit', icon: DocumentTextIcon },
   { name: 'Settings', href: '/settings', icon: Cog6ToothIcon },
 ];
@@ -45,10 +46,14 @@ const Sidebar = ({ isOpen, onClose }) => {
             <XMarkIcon className="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
+
         <nav className="flex-1 overflow-y-auto px-2 py-4">
           <div className="space-y-1">
             {navigation.map((item) => {
-              const isActive = location.pathname === item.href;
+              const isActive =
+                location.pathname === item.href ||
+                location.pathname.startsWith(item.href + '/');
+
               return (
                 <Link
                   key={item.name}
@@ -62,7 +67,9 @@ const Sidebar = ({ isOpen, onClose }) => {
                 >
                   <item.icon
                     className={`mr-3 h-5 w-5 ${
-                      isActive ? 'text-blue-500' : 'text-gray-400 group-hover:text-gray-500'
+                      isActive
+                        ? 'text-blue-500'
+                        : 'text-gray-400 group-hover:text-gray-500'
                     }`}
                     aria-hidden="true"
                   />
@@ -72,6 +79,7 @@ const Sidebar = ({ isOpen, onClose }) => {
             })}
           </div>
         </nav>
+
         <div className="border-t border-gray-200 px-2 py-4">
           <div className="flex items-center space-x-3 px-3">
             <div className="h-10 w-10 rounded-full bg-gray-200 flex items-center justify-center">
