@@ -37,13 +37,12 @@ RUN useradd --create-home --shell /bin/bash appuser
 USER appuser
 
 
-EXPOSE 8001
-EXPOSE 8002
-
+# Only expose Port 8000 to the outside world.
+# 8001 (Fraud) and 8002 (Wealth) remain strictly internal to the container.
+EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')" || exit 1
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
 
-
-# Start wealth_service (8001) + recommendation_engine (8002)
+# Start all three services as orchestrated in start.sh
 CMD ["./start.sh"]

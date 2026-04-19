@@ -201,7 +201,22 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"],
 @app.post("/api/ai/detect-anomaly", response_model=DetectionResult)
 def detect_anomaly(txn: TransactionInput):
     try:
-        return detector.score(txn)
+        # Score the transaction in real-time using existing baselines
+        result = detector.score(txn)
+        
+        # Store the raw transaction + risk result for nightly batch processing.
+        if detector.storage.is_available():
+            event_data = txn.dict()
+            event_data["risk_score"] = result.risk_score
+            event_data["action"]     = result.action
+            event_data["flag"]       = result.flag
+            # Fail-safe saving
+            try:
+                detector.storage.save_session_event(txn.user_id, event_data)
+            except Exception as store_err:
+                print(f"[Warning] Failed to store session event: {store_err}")
+
+        return result
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
