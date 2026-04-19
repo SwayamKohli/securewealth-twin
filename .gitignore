@@ -14,7 +14,7 @@ phase1_summary.md
 notes.md
 behavioral_thresholds.md
 detailed_summary.md
-PSB .md
+PSB.md
 risk_matrix_design.md
 WORK_SUMMARY.md
 
@@ -58,4 +58,4 @@ yarn-debug.log*
 yarn-error.log*
 
 # Docker
-.dockerenv
+.dockerenvC:\Users\ayush\Programs\PSB\securewealth-twin\PSB.md

@@ -2,8 +2,6 @@
 Personalized investment advice built on standard personal finance methodology.
 All advice is suppressed when security risk_score > 70.
 
-Endpoint : GET /api/wealth/recommendations
-Port     : 8002
 Data     : Mock Account Aggregator via Mockoon
 
 Sources:
