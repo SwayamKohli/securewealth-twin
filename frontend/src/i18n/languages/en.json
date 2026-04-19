@@ -100,6 +100,19 @@
         "new_beneficiary_high_amount": "First-time transfer to this recipient with high amount. Verify recipient details.",
         "legitimate_urgent_withdrawal": "Urgent withdrawal detected. Fast-track verification available."
       }
+    },
+    "phishingScanner": {
+      "title": "Phishing Message Scanner",
+      "description": "Paste suspicious SMS, email, or messages you've received to check if they're fraudulent.",
+      "pasteLabel": "Paste suspicious message here",
+      "placeholder": "Example: \"URGENT: Your PSB account will be blocked! Pay ₹50,000 e-challan immediately to avoid action...\"",
+      "warning": "This appears to be a phishing attempt. Do not share OTP or click links.",
+      "safe": "No phishing indicators detected. Stay vigilant!",
+      "phishingDetected": "Phishing Attempt Detected",
+      "noThreat": "No Threat Detected",
+      "detectedFlags": "Detected Risk Indicators",
+      "tipTitle": "Important",
+      "tipText": "Banks will NEVER ask for your OTP. If in doubt, contact PSB directly through official channels."
     }
   },
   "auth": {
