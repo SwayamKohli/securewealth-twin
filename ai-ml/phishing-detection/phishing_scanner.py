@@ -34,11 +34,11 @@ SIGNALS: dict[str, dict] = {
 
     "account_suspension_threat": {
         "group": "psychological",
-        "weight": 0.40,
+        "weight": 0.60,
         "keywords": [
             "suspended", "suspension", "blocked", "deactivated",
             "terminated", "frozen", "disabled", "de-activated",
-            "inactivated", "deactivate", "block your account",
+            "inactivated", "deactivate", "block your account","freezed"
         ],
         "phrases": [
             "account will be suspended", "account has been suspended",
@@ -47,6 +47,7 @@ SIGNALS: dict[str, dict] = {
             "account will be deactivated", "permanently blocked",
             "temporarily suspended", "account will be terminated",
             "account will be disabled", "services will be suspended",
+            "account will be freezeded", "services will be freezed",
             "account suspended due", "your account is at risk",
         ],
         "patterns": [
@@ -97,7 +98,7 @@ SIGNALS: dict[str, dict] = {
 
     "time_deadline_pressure": {
         "group": "psychological",
-        "weight": 0.20,
+        "weight": 0.40,
         "keywords": [
             "immediately", "urgent", "urgently", "instantly",
             "expires", "expiring", "deadline", "last chance",
@@ -138,7 +139,7 @@ SIGNALS: dict[str, dict] = {
 
     "last_warning_claim": {
         "group": "psychological",
-        "weight": 0.30,
+        "weight": 0.50,
         "keywords": [
             "last warning", "final notice", "final warning",
             "last reminder", "last opportunity", "final reminder",
@@ -158,7 +159,7 @@ SIGNALS: dict[str, dict] = {
 
     "immediate_action_demand": {
         "group": "psychological",
-        "weight": 0.20,
+        "weight": 0.40,
         "keywords": [
             "click now", "verify now", "update now", "confirm now",
             "act now", "call now", "respond now", "login now",
@@ -348,7 +349,7 @@ SIGNALS: dict[str, dict] = {
 
     "document_verification_request": {
         "group": "authority",
-        "weight": 0.20,
+        "weight": 0.30,
         "keywords": [
             "submit documents", "upload documents",
             "send documents", "provide documents",
@@ -372,7 +373,7 @@ SIGNALS: dict[str, dict] = {
 
     "otp_request": {
         "group": "credential",
-        "weight": 0.40,
+        "weight": 0.50,
         "keywords": [
             "share otp", "enter otp", "provide otp",
             "give otp", "send otp", "confirm otp",
@@ -395,7 +396,7 @@ SIGNALS: dict[str, dict] = {
 
     "pin_request": {
         "group": "credential",
-        "weight": 0.40,
+        "weight": 0.60,
         "keywords": [
             "share pin", "enter pin", "confirm pin",
             "provide pin", "give pin", "atm pin",
@@ -415,7 +416,7 @@ SIGNALS: dict[str, dict] = {
 
     "card_details_request": {
         "group": "credential",
-        "weight": 0.40,
+        "weight": 0.60,
         "keywords": [
             "card number", "cvv", "expiry date", "card details",
             "16 digit", "card verification", "debit card number",
@@ -439,7 +440,7 @@ SIGNALS: dict[str, dict] = {
 
     "password_request": {
         "group": "credential",
-        "weight": 0.40,
+        "weight": 0.60,
         "keywords": [
             "net banking password", "login password",
             "internet banking password", "ipin", "mpin",
@@ -462,7 +463,7 @@ SIGNALS: dict[str, dict] = {
 
     "aadhaar_request": {
         "group": "credential",
-        "weight": 0.35,
+        "weight": 0.40,
         "keywords": [
             "aadhaar number", "aadhar number", "aadhaar card",
             "uidai", "share aadhaar", "provide aadhaar",
@@ -530,7 +531,7 @@ SIGNALS: dict[str, dict] = {
 
     "cashback_lure": {
         "group": "greed",
-        "weight": 0.20,
+        "weight": 0.30,
         "keywords": [
             "cashback", "cash back", "bonus credited",
             "surprise credit", "special credit", "amount credited",
@@ -598,7 +599,7 @@ SIGNALS: dict[str, dict] = {
 
     "failed_transaction_claim": {
         "group": "transaction",
-        "weight": 0.20,
+        "weight": 0.15,
         "keywords": [
             "transaction failed", "payment failed", "transfer failed",
             "neft failed", "imps failed", "upi failed",
@@ -619,7 +620,7 @@ SIGNALS: dict[str, dict] = {
     },
   "payment_request": {
     "group": "transaction",
-    "weight": 0.40,
+    "weight": 0.50,
     "keywords": [
         "pay", "payment", "send money", "transfer money",
         "deposit", "make payment", "proceed payment",
@@ -627,10 +628,10 @@ SIGNALS: dict[str, dict] = {
         "verification fee", "activation fee", "joining fee",
         "security deposit", "advance payment", "token amount",
         "booking amount", "application fee",
-        "pay now", "send now", "transfer now"
+        "pay now", "send now", "transfer now","send","verification"
     ],
     "phrases": [
-        "pay rs", "send rs", "transfer rs",
+        "pay rs", "send","send rs", "transfer rs",
         "pay inr", "send inr", "transfer inr",
         "payment required to proceed",
         "complete payment to continue",
@@ -638,6 +639,7 @@ SIGNALS: dict[str, dict] = {
         "pay to verify your account",
         "pay to unlock your account",
         "payment needed for verification",
+        "complete your verficitaion"
         "payment required for processing",
         "transfer amount to confirm",
         "send amount to receive",
@@ -680,7 +682,7 @@ SIGNALS: dict[str, dict] = {
 
     "unauthorized_transaction_claim": {
         "group": "transaction",
-        "weight": 0.30,
+        "weight": 0.20,
         "keywords": [
             "unauthorized transaction", "unauthorised transaction",
             "fraudulent transaction", "fraud transaction",
@@ -703,7 +705,7 @@ SIGNALS: dict[str, dict] = {
 
     "emi_bounce_threat": {
         "group": "transaction",
-        "weight": 0.20,
+        "weight": 0.30,
         "keywords": [
             "emi bounced", "emi failed", "emi due",
             "emi overdue", "loan emi", "bounce charge",
@@ -1140,7 +1142,8 @@ SIGNALS: dict[str, dict] = {
         "send payment to get reward",
         "pay first to receive amount",
         "transfer to unlock cashback",
-        "send amount to claim prize"
+        "send amount to claim prize",
+        "refund processed"
     ],
     "patterns": [
         re.compile(r'(receive|get|claim).*(pay|send|transfer)', re.I),
