@@ -21,3 +21,6 @@ Security-focused modules implementing the SURAKSHA Framework including device tr
 - Real-time Risk Scoring
 - Fail-Secure Architecture
 - Audit Logging
+
+### Declaration 
+No external SDKs are used

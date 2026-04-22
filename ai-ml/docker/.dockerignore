@@ -1,0 +1,35 @@
+# ai-ml/docker/.dockerignore
+
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# venv — let the image build its own
+.venv/
+venv/
+env/
+
+# tests
+tests/
+*_test.py
+test_*.py
+
+# dev only
+notebooks/
+*.ipynb
+docker/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# git
+.git/
+.gitignore
+
+# logs
+*.log
+*.tmp

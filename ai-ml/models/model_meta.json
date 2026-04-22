@@ -1,0 +1,28 @@
+{
+  "model": "SURAKSHA Hybrid (IsolationForest + Z-Score + Rules)",
+  "iso_features": [
+    "amount",
+    "otp_entry_time_sec",
+    "liquidity_ratio"
+  ],
+  "iso_estimators": 200,
+  "contamination": "auto",
+  "train_rows": 7734,
+  "test_rows": 2000,
+  "recall_fraud": 1.0,
+  "precision_fraud": 0.823,
+  "accuracy": 0.9785,
+  "risk_thresholds": {
+    "ALLOW": "0\u201335",
+    "CHALLENGE": "36\u201375",
+    "BLOCK": "76\u2013100"
+  },
+  "signal_weights": {
+    "night_owl": 25,
+    "otp_distress": 20,
+    "new_device": 30,
+    "z_score_amount": 15,
+    "if_high_anomaly": 30,
+    "if_mod_anomaly": 15
+  }
+}
