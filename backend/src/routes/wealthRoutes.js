@@ -1,10 +1,9 @@
 import express from 'express';
-import Router from 'express';
 import { fetchWealthRecommendations } from '../controllers/wealthController.js';
 import auth from '../middleware/authMiddleware.js';
 
-const router = Router();
+const router = express.Router();
 
-router.get('/getReccomendations', auth, fetchWealthRecommendations);
+router.get('/recommendations', auth, fetchWealthRecommendations);
 
 export default router;

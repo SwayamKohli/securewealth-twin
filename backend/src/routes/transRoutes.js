@@ -1,16 +1,23 @@
-import express from 'express';
-import Router from 'express';
-import auth from '../middleware/authMiddleware';
-import deviceFingerprintMiddleware from '../middleware/deviceFingerprintMiddleware';
-import simValidationMiddleware from '../middleware/simValidationMiddleware';
-import intentSecurityMiddleware from '../middleware/intentSecurityMiddleware';
+import { Router } from 'express';
+import auth from '../middleware/authMiddleware.js';
+import deviceFingerprintMiddleware from '../middleware/deviceFingerprintMiddleware.js';
+import simValidationMiddleware from '../middleware/simValidationMiddleware.js';
+import intentSecurityMiddleware from '../middleware/intentSecurityMiddleware.js';
 import { allowTransaction } from '../controllers/transactionController.js';
 import { safetyNudgeCheck } from '../controllers/safetyNudgeController.js';
 
-
 const router = Router();
 
-router.post('/check', auth, deviceFingerprintMiddleware, simValidationMiddleware,intentSecurityMiddleware, allowTransaction);
+// Security Stack Order: Auth -> Device -> SIM -> Security Middleware -> Transaction
+router.post('/check', 
+  auth, 
+  deviceFingerprintMiddleware, 
+  simValidationMiddleware, 
+  intentSecurityMiddleware, 
+  allowTransaction
+);
+
+// Safety Nudge Endpoint (Lightweight, no heavy security stack)
 router.post('/safetyNudge', auth, safetyNudgeCheck);
 
 export default router;

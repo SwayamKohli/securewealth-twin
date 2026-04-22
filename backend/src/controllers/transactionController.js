@@ -2,7 +2,7 @@ import {createRequire} from 'module';
 import supabase from "../config/supabase.js";
 const require = createRequire(import.meta.url);
 
-const { logFromMLResponse } = require('../../../security/audit/audit_logger.js');
+const { logFromMLResponse } = require('../../../security/utils/audit_logger.js');
 
 
 export const allowTransaction = async (req, res) => {
