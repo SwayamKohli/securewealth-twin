@@ -27,7 +27,7 @@ const { validateSIM, bindSIM } = require('../utils/sim_binding');
  *   evaluatedAt:      string
  * }}
  */
-function validateDeviceSIM(deviceId, simId) {
+function validateDeviceSIM(userId,deviceId, simId) {
   if (!deviceId || !simId) {
     return {
       deviceId,
@@ -40,7 +40,7 @@ function validateDeviceSIM(deviceId, simId) {
     };
   }
 
-  const result = validateSIM(deviceId, simId);
+  const result = validateSIM(userId, deviceId, simId);
 
   return {
     deviceId,
