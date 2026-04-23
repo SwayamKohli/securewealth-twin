@@ -4,6 +4,10 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+import authRoutes from './src/routes/authRoutes.js';
+import securityRoutes from './src/routes/securityRoutes.js';
+import demoRoutes from './src/routes/demoRoutes.js';
+import mockApis from './mock-apis/cbs-mock.js';
 import transRoutes from './src/routes/transRoutes.js';
 import phishingRoutes from './src/routes/phishingRoutes.js';
 import wealthRoutes from './src/routes/wealthRoutes.js';
@@ -36,11 +40,13 @@ app.get('/api/health', (req, res) => {
     timestamp: new Date().toISOString()
   });
 });
-
+app.use('/mock', mockApis);
+app.use('/api/security', securityRoutes);
+app.use('/api/auth', authRoutes); // Auth routes
 app.use('/api/security', transRoutes);  // for transaction checking + safety nudges
 app.use('/api/check', phishingRoutes); // for phishing msg detection
 app.use('/api/wealth', wealthRoutes);  // for wealth recommendations
-
+app.use('/api/security', demoRoutes); //  Demo Route in Backend
 // Start Server
 app.listen(PORT, () => {
   console.log(`🚀 SecureWealth Twin Backend running on http://localhost:${PORT}`);
