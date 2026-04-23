@@ -1,29 +1,19 @@
-import {createRequire} from 'module';
 import supabase from "../config/supabase.js";
-
-const require = createRequire(import.meta.url);
-const { logFromMLResponse } = require('../../../security/utils/audit_logger.js');
+import { recordAuditEvent } from "../services/auditService.js";
 
 export const allowTransaction = async (req, res) => {
   try {
 
-    // =============================
-    // 1. Extract data
-    // =============================
-    const userId = req.user.id;
-    const deviceId = req.deviceContext.deviceId || req.deviceContext.device_id;
+    const userId = req.user?.id;
+    const deviceId = req.deviceContext?.deviceId || req.deviceContext?.device_id;
 
     const {
       amount,
       payeeId,
       accountNumber,
-      Channel
+      channel
     } = req.body.transactionDetails;
 
-
-    // =============================
-    // 2. Basic validation
-    // =============================
     if (!amount || amount <= 0) {
       return res.status(400).json({ error: "Invalid amount" });
     }
@@ -32,10 +22,6 @@ export const allowTransaction = async (req, res) => {
       return res.status(400).json({ error: "Account number required" });
     }
 
-
-    // =============================
-    // 3. Fetch account
-    // =============================
     const { data: account, error: accError } = await supabase
       .from("accounts")
       .select("*")
@@ -47,38 +33,32 @@ export const allowTransaction = async (req, res) => {
       return res.status(404).json({ error: "Account not found" });
     }
 
-
-    // =============================
-    // 4. Balance check
-    // =============================
     if (account.balance < amount) {
       return res.status(400).json({ error: "Insufficient balance" });
     }
 
-
-    // ─────────────────────────────────────────────
-    // FAST-TRACK OVERRIDE RESPONSE HANDLING
-    // ─────────────────────────────────────────────
-
+    // ============================================================
+    // FAST TRACK LOGGING
+    // ============================================================
     if (req.securityDecision?.decisionResponse?.fastTrackApplied) {
-
       try {
-
-        await logFromMLResponse(req.mlResult, {
+        await recordAuditEvent({
           user_id: userId,
           device_id: deviceId,
-          user_action: 'FAST_TRACK_APPLIED',
-          session_id: req.sessionId || null,
-
-          explanation: `Fast-Track Override: ${req.securityDecision.decisionResponse.fastTrackReason}`,
-          decision: req.securityDecision.decisionResponse
+          user_action: "FAST_TRACK_APPLIED",
+          risk_score: req.securityDecision.decisionResponse.riskScore,
+          classification: req.securityDecision.decisionResponse.riskClassification,
+          decision: req.securityDecision.decisionResponse.decision,
+          detected_anomalies: req.securityDecision.decisionResponse.triggeredFlags,
+          breakdown: req.securityDecision.decisionResponse.signalBreakdown,
+          metadata: {
+            fast_track_reason: req.securityDecision.decisionResponse.fastTrackReason,
+            fast_track_proof: req.securityDecision.decisionResponse.fastTrackProofRef,
+            compliance_ref: req.securityDecision.decisionResponse.complianceRef
+          }
         });
-
       } catch (auditErr) {
-
-        console.error('[AUDIT LOG FAILED: FAST_TRACK]', auditErr);
-
-        // Do NOT block transaction if audit fails
+        console.error('[AUDIT LOG FAILED: FAST_TRACK]', auditErr.message);
       }
 
       res.locals.fastTrackMetadata = {
@@ -88,10 +68,9 @@ export const allowTransaction = async (req, res) => {
       };
     }
 
-
-    // =============================
-    // 5. Deduct balance
-    // =============================
+    // ============================================================
+    // UPDATE BALANCE
+    // ============================================================
     const newBalance = account.balance - amount;
 
     const { error: updateError } = await supabase
@@ -99,14 +78,11 @@ export const allowTransaction = async (req, res) => {
       .update({ balance: newBalance })
       .eq("id", account.id);
 
-    if (updateError) {
-      throw updateError;
-    }
+    if (updateError) throw updateError;
 
-
-    // =============================
-    // 6. Create transaction record
-    // =============================
+    // ============================================================
+    // INSERT TRANSACTION
+    // ============================================================
     const { data: txn, error: txnError } = await supabase
       .from("transactions")
       .insert([
@@ -115,7 +91,7 @@ export const allowTransaction = async (req, res) => {
           account_number: accountNumber,
           payee_id: payeeId,
           amount: amount,
-          channel: Channel,
+          channel: channel,
           status: "SUCCESS",
           type: "DEBIT",
           created_at: new Date().toISOString()
@@ -124,37 +100,32 @@ export const allowTransaction = async (req, res) => {
       .select()
       .single();
 
-    if (txnError) {
-      throw txnError;
-    }
+    if (txnError) throw txnError;
 
-
-    // =============================
-    // 7. Standard Audit Logging
-    // =============================
+    // ============================================================
+    // FINAL TRANSACTION AUDIT LOG
+    // ============================================================
     try {
-
-      await logFromMLResponse(req.mlResult, {
+      await recordAuditEvent({
         user_id: userId,
         device_id: deviceId,
-        user_action: 'transaction',
-        session_id: req.sessionId || null,
-
-        explanation: req.securityDecision.explainSecurityDecision,
-        decision: req.securityDecision.decisionResponse
+        user_action: "TRANSACTION_SUCCESS",
+        risk_score: req.securityDecision?.decisionResponse?.riskScore || 0,
+        classification: req.securityDecision?.decisionResponse?.riskClassification || "LOW",
+        decision: req.securityDecision?.decisionResponse?.decision || "APPROVE",
+        detected_anomalies: req.securityDecision?.decisionResponse?.triggeredFlags || [],
+        breakdown: req.securityDecision?.decisionResponse?.signalBreakdown || {},
+        metadata: {
+          transaction_id: txn.id,
+          amount,
+          channel,
+          compliance_ref: req.securityDecision?.decisionResponse?.complianceRef
+        }
       });
-
     } catch (auditErr) {
-
-      console.error('[AUDIT LOG FAILED]', auditErr);
-
-      // Do NOT block transaction if audit fails
+      console.error('[AUDIT LOG FAILED]', auditErr.message);
     }
 
-
-    // =============================
-    // 8. Response
-    // =============================
     return res.status(200).json({
       message: "Transaction successful",
       transactionId: txn.id,
@@ -170,6 +141,5 @@ export const allowTransaction = async (req, res) => {
       error: "Transaction failed",
       details: err.message
     });
-
   }
 };
