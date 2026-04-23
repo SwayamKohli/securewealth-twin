@@ -18,6 +18,7 @@ router.post('/check',
 );
 
 // Safety Nudge Endpoint (Lightweight, no heavy security stack)
-router.post('/safetyNudge', auth, safetyNudgeCheck);
+// router.post('/safetyNudge', auth, safetyNudgeCheck); [After Login]
+router.post('/safetyNudge', safetyNudgeCheck);
 
 export default router;

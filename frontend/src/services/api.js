@@ -1,12 +1,15 @@
 import axios from 'axios';
 
-// Base URLs (will be overridden by .env in production)
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001/api';
-const WEALTH_API_URL = `${API_BASE_URL}/wealth`;
-const SECURITY_API_URL = `${API_BASE_URL}/security`;
-const AI_API_URL = `${API_BASE_URL}/ai`;
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001';
 
-// Create axios instances with default configs
+const WEALTH_API_URL = `${API_BASE_URL}/api/wealth`;
+const SECURITY_API_URL = `${API_BASE_URL}/api/security`;
+
+const api = axios.create({
+  baseURL: `${API_BASE_URL}/api`,
+  headers: { 'Content-Type': 'application/json' }
+});
+
 const wealthApi = axios.create({
   baseURL: WEALTH_API_URL,
   timeout: 10000,
@@ -19,18 +22,13 @@ const securityApi = axios.create({
   headers: { 'Content-Type': 'application/json' }
 });
 
-const aiApi = axios.create({
-  baseURL: AI_API_URL,
-  timeout: 10000,
-  headers: { 'Content-Type': 'application/json' }
-});
+const setupAuthInterceptor = () => {
+  const instances = [api, wealthApi, securityApi];
 
-// Request interceptor to add auth token
-const setupAuthInterceptor = (store) => {
-  const interceptors = [wealthApi, securityApi, aiApi].map(api =>
-    api.interceptors.request.use(
+  const interceptorIds = instances.map(instance =>
+    instance.interceptors.request.use(
       (config) => {
-        const token = localStorage.getItem('authToken');
+        const token = localStorage.getItem('auth_token');
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
         }
@@ -39,41 +37,59 @@ const setupAuthInterceptor = (store) => {
       (error) => Promise.reject(error)
     )
   );
-  return () => interceptors.forEach(id => api.interceptors.eject(id));
+
+  return () =>
+    instances.forEach((instance, index) =>
+      instance.interceptors.request.eject(interceptorIds[index])
+    );
 };
 
-// Security Service
 export const securityService = {
-  assessTransaction: (transactionData) => 
-    securityApi.post('/assess', transactionData),
-  
-  getAuditTrail: () => 
+  assessTransaction: (transactionData) =>
+    securityApi.post('/check', transactionData),
+
+  getAuditTrail: () =>
     securityApi.get('/audit-trail'),
-  
-  pauseTransaction: (transactionId) => 
+
+  pauseTransaction: (transactionId) =>
     securityApi.post('/pause-transaction', { transactionId }),
-  
-  triggerDemoScenario: (scenario) => 
+
+  triggerDemoScenario: (scenario) =>
     securityApi.post('/demo/trigger-scenario', { scenario })
 };
 
-// Wealth Service
+export const fetchAuditLogs = () =>
+  securityApi.get('/audit-trail');
+
 export const wealthService = {
-  getRecommendations: (userId) => 
-    wealthApi.get(`/recommendations?user_id=${userId}`),
-  
-  getNetWorth: (userId) => 
+  getRecommendations: (userId, riskScore = 0, goalType = null) =>
+    wealthApi.get('/recommendations', {
+      params: {
+        user_id: userId,
+        risk_score: riskScore,
+        goal_type: goalType
+      }
+    }),
+
+  getNetWorth: (userId) =>
     wealthApi.get(`/net-worth?user_id=${userId}`)
 };
 
-// AI Service
 export const aiService = {
-  generateExplanation: (context) => 
-    aiApi.post('/generate-explanation', context),
-  
-  scanPhishingMessage: (message) => 
-    aiApi.post('/phishing-scan', { message })
+  scanPhishingMessage: (message) =>
+    api.post('/check/phishing', { message })
 };
 
-// Export setup function
+// FIXED SAFETY NUDGE SERVICE
+export const safetyNudgeService = {
+  getSafetyNudge: (context) =>
+    securityApi.post('/safetyNudge', {
+      transactionDetails: {
+        amount: context.amount,
+        payeeId: context.payeeId
+      }
+    })
+};
+
 export { setupAuthInterceptor };
+export default api;

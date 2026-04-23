@@ -3,8 +3,10 @@ import importlib.util
 from fastapi import FastAPI, HTTPException
 
 # ───────── LOAD MODULE FROM ai-ml/gen-ai ─────────
-BASE_DIR = os.path.abspath("ai-ml")
-file_path = os.path.join(BASE_DIR, "gen-ai", "safety_nudges.py")
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+file_path = BASE_DIR / "gen-ai" / "safety_nudges.py"
 
 spec = importlib.util.spec_from_file_location("safety_nudges", file_path)
 module = importlib.util.module_from_spec(spec)
