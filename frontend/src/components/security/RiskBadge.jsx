@@ -1,7 +1,6 @@
 import React from 'react';
 
 const RiskBadge = ({ riskScore, context }) => {
-  // Determine risk level and styling
   let riskLevel = 'low';
   let bgColor = 'bg-green-100';
   let textColor = 'text-green-800';
@@ -22,11 +21,12 @@ const RiskBadge = ({ riskScore, context }) => {
     label = 'Caution Advised';
   }
 
-  // Generate intent-based tooltip text
   const getTooltipText = () => {
+    if (context?.explanation) return context.explanation;
+
     if (!context) return 'Normal activity detected';
     
-    const { anomalyType, amount, time, historicalBaseline } = context;
+    const { anomalyType, amount, time } = context;
     
     switch(anomalyType) {
       case 'round_number_night_owl':

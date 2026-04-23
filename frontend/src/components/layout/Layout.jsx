@@ -66,7 +66,7 @@ const Layout = ({ children }) => {
               👤
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-900">Rajesh Kumar</p>
+              <p className="text-sm font-medium text-gray-900">TEAM AMAVAS</p>
               <p className="text-xs text-gray-500">Secure User</p>
             </div>
           </div>

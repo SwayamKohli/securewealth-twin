@@ -3,31 +3,26 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import Footer from './components/layout/Footer';
 
-// Auth Pages
 import LoginPage from './pages/auth/LoginPage';
+import RegisterPage from './pages/auth/RegisterPage';
 import ConsentPage from './pages/onboarding/ConsentPage';
 
-// Dashboard & Wealth
 import MainDashboard from './pages/dashboard/MainDashboard';
 import WealthGoals from './pages/wealth/WealthGoals';
 
-// Security Pages
 import JudgeAuditDashboard from './pages/security/JudgeAuditDashboard';
 import SecurityCenter from './pages/security/SecurityCenter';
 import PhishingScanner from './pages/security/PhishingScanner';
 
-// Settings Pages
 import DeviceTrust from './pages/settings/DeviceTrust';
 import SessionSettings from './pages/settings/SessionSettings';
 
-// Onboarding
 import InteractiveTutorial from './components/onboarding/InteractiveTutorial';
-
-// Demo Mode Toggle
 import DemoModeToggle from './components/security/DemoModeToggle';
 
 const App = () => {
   const [showTutorial, setShowTutorial] = React.useState(false);
+  const [demoMode, setDemoMode] = React.useState(false);
 
   React.useEffect(() => {
     const hasSeenTutorial = localStorage.getItem('hasSeenTutorial');
@@ -44,125 +39,119 @@ const App = () => {
   return (
     <Router>
       <div className="min-h-screen flex flex-col">
-        {/* Routes */}
         <Routes>
-          {/* Public Routes */}
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
           <Route path="/onboarding/consent" element={<ConsentPage />} />
-          
-          {/* Protected Routes */}
-          {/* Dashboard */}
-          <Route 
-            path="/" 
+
+          <Route
+            path="/"
             element={
               <Layout>
                 <>
-                  <MainDashboard />
+                  <MainDashboard demoMode={demoMode} />
                   <Footer />
-                  <DemoModeToggle onEnableDemoMode={() => {}} />
+                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
                 </>
               </Layout>
-            } 
+            }
           />
 
-          <Route 
-            path="/dashboard" 
+          <Route
+            path="/dashboard"
             element={
               <Layout>
                 <>
-                  <MainDashboard />
+                  <MainDashboard demoMode={demoMode} />
                   <Footer />
-                  <DemoModeToggle onEnableDemoMode={() => {}} />
+                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
                 </>
               </Layout>
-            } 
+            }
           />
 
-          {/* Security */}
-          <Route 
-            path="/security" 
+          <Route
+            path="/security"
             element={
               <Layout>
                 <>
-                  <SecurityCenter />
+                  <SecurityCenter demoMode={demoMode} />
                   <Footer />
-                  <DemoModeToggle onEnableDemoMode={() => {}} />
+                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
                 </>
               </Layout>
-            } 
+            }
           />
 
-          <Route 
-            path="/security/phishing-scanner" 
+          <Route
+            path="/security/phishing-scanner"
             element={
               <Layout>
                 <>
-                  <PhishingScanner />
+                  <PhishingScanner demoMode={demoMode} />
                   <Footer />
-                  <DemoModeToggle onEnableDemoMode={() => {}} />
+                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
                 </>
               </Layout>
-            } 
+            }
           />
 
-          <Route 
-            path="/judge-audit" 
+          <Route
+            path="/judge-audit"
             element={
               <Layout>
                 <>
-                  <JudgeAuditDashboard />
+                  <JudgeAuditDashboard demoMode={demoMode} />
                   <Footer />
-                  <DemoModeToggle onEnableDemoMode={() => {}} />
+                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
                 </>
               </Layout>
-            } 
+            }
           />
 
-          {/* Wealth */}
-          <Route 
-            path="/wealth/goals" 
+          <Route
+            path="/wealth/goals"
             element={
               <Layout>
                 <>
-                  <WealthGoals />
+                  <WealthGoals demoMode={demoMode} />
                   <Footer />
-                  <DemoModeToggle onEnableDemoMode={() => {}} />
+                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
                 </>
               </Layout>
-            } 
+            }
           />
 
-          {/* Settings */}
-          <Route 
-            path="/settings/device-trust" 
+          <Route
+            path="/settings/device-trust"
             element={
               <Layout>
                 <>
-                  <DeviceTrust />
+                  <DeviceTrust demoMode={demoMode} />
                   <Footer />
-                  <DemoModeToggle onEnableDemoMode={() => {}} />
+                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
                 </>
               </Layout>
-            } 
+            }
           />
 
-          <Route 
-            path="/settings/session" 
+          <Route
+            path="/settings/session"
             element={
               <Layout>
                 <>
-                  <SessionSettings />
+                  <SessionSettings demoMode={demoMode} />
                   <Footer />
-                  <DemoModeToggle onEnableDemoMode={() => {}} />
+                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
                 </>
               </Layout>
-            } 
+            }
           />
         </Routes>
 
-        <InteractiveTutorial 
-          isOpen={showTutorial} 
-          onComplete={handleTutorialComplete} 
+        <InteractiveTutorial
+          isOpen={showTutorial}
+          onComplete={handleTutorialComplete}
         />
       </div>
     </Router>
