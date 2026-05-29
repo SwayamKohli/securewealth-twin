@@ -1,33 +1,44 @@
 import React from 'react';
-import { ArrowTrendingUpIcon } from '@heroicons/react/24/outline';
+import { TrendingUp, TrendingDown } from 'lucide-react';
 
+// ─── NetWorthCard ─────────────────────────────────────────────────────────────
 const NetWorthCard = ({ title, amount, change, changeType }) => {
+  const isPositive = changeType === 'positive';
+  const hasChange  = change !== undefined && change !== null;
+
   return (
-    <div className="bg-white overflow-hidden shadow rounded-lg">
-      <div className="px-4 py-5 sm:p-6">
-        <div className="flex items-center">
-          <div className="flex-shrink-0 bg-blue-100 rounded-md p-3">
-            <ArrowTrendingUpIcon className="h-6 w-6 text-blue-600" aria-hidden="true" />
-          </div>
-          <div className="ml-5 w-0 flex-1">
-            <dl>
-              <dt className="text-sm font-medium text-gray-500 truncate">{title}</dt>
-              <dd className="flex items-baseline mt-1">
-                <div className="text-lg font-semibold text-gray-900">
-                  ₹{amount.toLocaleString()}
-                </div>
-                {change && (
-                  <div className={`ml-2 flex items-baseline text-sm font-medium ${
-                    changeType === 'positive' ? 'text-green-600' : 'text-red-600'
-                  }`}>
-                    {changeType === 'positive' ? '+' : ''}{change}%
-                  </div>
-                )}
-              </dd>
-            </dl>
-          </div>
+    <div
+      className="rounded-xl border px-5 py-4"
+      style={{ borderColor: '#ede9e3', backgroundColor: '#ffffff' }}
+    >
+      <p
+        className="text-xs font-semibold uppercase tracking-wider truncate"
+        style={{ color: '#a8977a' }}
+      >
+        {title}
+      </p>
+
+      <p
+        className="mt-2 text-xl font-semibold tabular-nums"
+        style={{ color: '#1c1917', letterSpacing: '-0.02em' }}
+      >
+        ₹{Number(amount).toLocaleString('en-IN')}
+      </p>
+
+      {hasChange && (
+        <div className="mt-1.5 flex items-center gap-1">
+          {isPositive
+            ? <TrendingUp  size={13} strokeWidth={2} style={{ color: '#15803d' }} />
+            : <TrendingDown size={13} strokeWidth={2} style={{ color: '#9b1c1c' }} />
+          }
+          <span
+            className="text-xs font-medium"
+            style={{ color: isPositive ? '#15803d' : '#9b1c1c' }}
+          >
+            {isPositive ? '+' : ''}{change}%
+          </span>
         </div>
-      </div>
+      )}
     </div>
   );
 };

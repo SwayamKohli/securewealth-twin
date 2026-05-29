@@ -1,7 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
-import Footer from './components/layout/Footer';
 
 import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
@@ -36,117 +35,32 @@ const App = () => {
     localStorage.setItem('hasSeenTutorial', 'true');
   };
 
+  // Pages that use the authenticated layout
+  const withLayout = (Component) => (
+    <Layout demoMode={demoMode}>
+      <Component demoMode={demoMode} />
+      <DemoModeToggle onEnableDemoMode={setDemoMode} />
+    </Layout>
+  );
+
   return (
     <Router>
       <div className="min-h-screen flex flex-col">
         <Routes>
+          {/* Auth routes — no sidebar/layout */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/onboarding/consent" element={<ConsentPage />} />
 
-          <Route
-            path="/"
-            element={
-              <Layout>
-                <>
-                  <MainDashboard demoMode={demoMode} />
-                  <Footer />
-                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
-                </>
-              </Layout>
-            }
-          />
-
-          <Route
-            path="/dashboard"
-            element={
-              <Layout>
-                <>
-                  <MainDashboard demoMode={demoMode} />
-                  <Footer />
-                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
-                </>
-              </Layout>
-            }
-          />
-
-          <Route
-            path="/security"
-            element={
-              <Layout>
-                <>
-                  <SecurityCenter demoMode={demoMode} />
-                  <Footer />
-                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
-                </>
-              </Layout>
-            }
-          />
-
-          <Route
-            path="/security/phishing-scanner"
-            element={
-              <Layout>
-                <>
-                  <PhishingScanner demoMode={demoMode} />
-                  <Footer />
-                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
-                </>
-              </Layout>
-            }
-          />
-
-          <Route
-            path="/judge-audit"
-            element={
-              <Layout>
-                <>
-                  <JudgeAuditDashboard demoMode={demoMode} />
-                  <Footer />
-                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
-                </>
-              </Layout>
-            }
-          />
-
-          <Route
-            path="/wealth/goals"
-            element={
-              <Layout>
-                <>
-                  <WealthGoals demoMode={demoMode} />
-                  <Footer />
-                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
-                </>
-              </Layout>
-            }
-          />
-
-          <Route
-            path="/settings/device-trust"
-            element={
-              <Layout>
-                <>
-                  <DeviceTrust demoMode={demoMode} />
-                  <Footer />
-                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
-                </>
-              </Layout>
-            }
-          />
-
-          <Route
-            path="/settings/session"
-            element={
-              <Layout>
-                <>
-                  <SessionSettings demoMode={demoMode} />
-                  <Footer />
-                  <DemoModeToggle onEnableDemoMode={setDemoMode} />
-                </>
-              </Layout>
-            }
-          />
+          {/* Authenticated routes */}
+          <Route path="/"                        element={withLayout(MainDashboard)} />
+          <Route path="/dashboard"               element={withLayout(MainDashboard)} />
+          <Route path="/wealth/goals"            element={withLayout(WealthGoals)} />
+          <Route path="/security"                element={withLayout(SecurityCenter)} />
+          <Route path="/security/phishing-scanner" element={withLayout(PhishingScanner)} />
+          <Route path="/judge-audit"             element={withLayout(JudgeAuditDashboard)} />
+          <Route path="/settings/device-trust"   element={withLayout(DeviceTrust)} />
+          <Route path="/settings/session"        element={withLayout(SessionSettings)} />
         </Routes>
 
         <InteractiveTutorial

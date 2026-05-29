@@ -1,9 +1,7 @@
 import React from 'react';
-import {
-  ChartBarIcon,
-  CheckCircleIcon
-} from '@heroicons/react/24/outline';
+import { CheckCircle2, BarChart3, Info } from 'lucide-react';
 
+// ─── GoalCard ─────────────────────────────────────────────────────────────────
 const GoalCard = ({ goal }) => {
   const {
     name,
@@ -12,74 +10,103 @@ const GoalCard = ({ goal }) => {
     deadline,
     status,
     reason,
-    disclaimer
+    disclaimer,
   } = goal;
 
-  const progress =
-    targetAmount > 0
-      ? Math.min(100, (currentAmount / targetAmount) * 100)
-      : 0;
-
+  const progress  = targetAmount > 0
+    ? Math.min(100, (currentAmount / targetAmount) * 100)
+    : 0;
   const remaining = Math.max(targetAmount - currentAmount, 0);
+  const isComplete = status === 'completed';
+
+  // Progress bar color based on progress level
+  const barColor =
+    progress >= 75 ? '#15803d' :
+    progress >= 40 ? '#c8a21a' :
+    '#9b1c1c';
 
   return (
-    <div className="bg-white overflow-hidden shadow rounded-lg">
-      <div className="px-4 py-5 sm:p-6">
-        
-        {/* Header */}
-        <div className="flex items-start justify-between">
-          <div>
-            <h3 className="text-sm font-medium text-gray-900">
+    <div
+      className="rounded-xl border overflow-hidden"
+      style={{ borderColor: '#ede9e3', backgroundColor: '#ffffff' }}
+    >
+      <div className="px-5 py-4 space-y-4">
+
+        {/* ── Header ── */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3
+              className="text-sm font-semibold leading-snug"
+              style={{ color: '#1c1917' }}
+            >
               {name}
             </h3>
-            <p className="mt-1 text-sm text-gray-500">
-              Target: ₹{targetAmount.toLocaleString()} by {deadline}
+            <p className="mt-0.5 text-xs" style={{ color: '#a8977a' }}>
+              Target ₹{Number(targetAmount).toLocaleString('en-IN')}
+              {deadline ? ` · ${deadline}` : ''}
             </p>
           </div>
 
-          {status === 'completed' && (
-            <CheckCircleIcon
-              className="h-5 w-5 text-green-500"
-              aria-hidden="true"
+          {isComplete && (
+            <CheckCircle2
+              size={18}
+              strokeWidth={2}
+              style={{ color: '#15803d', flexShrink: 0, marginTop: '1px' }}
             />
           )}
         </div>
 
-        {/* Progress */}
-        <div className="mt-4">
-          <div className="flex justify-between text-sm text-gray-500 mb-1">
-            <span>Progress</span>
-            <span>{Math.round(progress)}%</span>
+        {/* ── Progress bar ── */}
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-medium" style={{ color: '#78716c' }}>
+              Progress
+            </span>
+            <span className="text-xs font-semibold tabular-nums" style={{ color: '#1c1917' }}>
+              {Math.round(progress)}%
+            </span>
           </div>
 
-          <div className="w-full bg-gray-200 rounded-full h-2">
+          <div
+            className="w-full rounded-full overflow-hidden"
+            style={{ height: '6px', backgroundColor: '#f0ede8' }}
+          >
             <div
-              className="bg-blue-600 h-2 rounded-full"
-              style={{ width: `${progress}%` }}
+              className="h-full rounded-full transition-all duration-500"
+              style={{ width: `${progress}%`, backgroundColor: barColor }}
             />
           </div>
         </div>
 
-        {/* Remaining */}
-        <div className="mt-4 flex items-center text-sm text-gray-500">
-          <ChartBarIcon className="h-4 w-4 mr-1" />
-          <span>
-            Remaining: ₹{remaining.toLocaleString()}
+        {/* ── Remaining ── */}
+        <div className="flex items-center gap-1.5">
+          <BarChart3 size={13} strokeWidth={2} style={{ color: '#c4b89a' }} />
+          <span className="text-xs" style={{ color: '#78716c' }}>
+            Remaining &nbsp;
+            <span className="font-semibold tabular-nums" style={{ color: '#1c1917' }}>
+              ₹{Number(remaining).toLocaleString('en-IN')}
+            </span>
           </span>
         </div>
 
-        {/* Reason (AI Explanation) */}
+        {/* ── AI Reason (explainability) ── */}
         {reason && (
-          <div className="mt-3 text-xs text-gray-600">
-            {reason}
+          <div
+            className="flex items-start gap-2 rounded-lg border px-3 py-2.5"
+            style={{ backgroundColor: '#fef9ec', borderColor: '#fde68a' }}
+          >
+            <Info size={13} strokeWidth={2} style={{ color: '#b45309', marginTop: '1px', flexShrink: 0 }} />
+            <p className="text-xs leading-snug" style={{ color: '#78350f' }}>
+              {reason}
+            </p>
           </div>
         )}
 
-        {/* Disclaimer */}
+        {/* ── Disclaimer ── */}
         {disclaimer && (
-          <div className="mt-2 text-[11px] text-gray-400 italic">
+          <p className="text-[11px] italic" style={{ color: '#c4b89a' }}>
             {disclaimer}
-          </div>
+          </p>
         )}
       </div>
     </div>
