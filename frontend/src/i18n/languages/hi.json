@@ -1,0 +1,159 @@
+{
+  "common": {
+    "welcome": "स्वागत है, {{name}}!",
+    "protected": "सुरक्षित",
+    "current": "वर्तमान",
+    "revoke": "प्रवेश निरस्त करें",
+    "viewDetails": "विवरण देखें",
+    "viewAll": "सभी देखें"
+  },
+  "dashboard": {
+    "netWorth": "आपकी संपत्ति सुरक्षित रूप से बढ़ रही है। वर्तमान नेट वर्थ: ₹{{amount}}",
+    "securityStatus": "सुरक्षा स्थिति",
+    "viewDetails": "विवरण देखें",
+    "savings": "बचत",
+    "investments": "निवेश",
+    "recentActivity": "हाल की गतिविधि",
+    "transferAttempt": "स्थानांतरण प्रयास",
+    "trustTitle": "विश्वास ही वास्तविक उत्पाद है।",
+    "trustMessage": "हम आपकी संपत्ति की रक्षा आपके इरादे को समझकर करते हैं।"
+  },
+  "alerts": {
+    "callSupport": "PSB सुरक्षा टीम से कनेक्ट किया जा रहा है...",
+    "pauseTransaction": "लेन-देन रोका गया है।",
+    "proceedAnyway": "फास्ट-ट्रैक सत्यापन जारी है..."
+  },
+  "settings": {
+    "deviceTrust": {
+      "title": "डिवाइस ट्रस्ट प्रबंधन",
+      "description": "विश्वसनीय डिवाइस ही संवेदनशील कार्य कर सकते हैं।",
+      "current": "वर्तमान",
+      "untrusted": "अविश्वसनीय",
+      "revoke": "प्रवेश निरस्त करें",
+      "infoTitle": "महत्व",
+      "infoText": "डिवाइस ट्रस्ट सुरक्षा के लिए आवश्यक है।"
+    },
+    "session": {
+      "title": "सत्र प्रबंधन",
+      "description": "सक्रिय सत्र देखें और प्रबंधित करें।",
+      "behavioralTracking": "व्यवहार ट्रैकिंग",
+      "behavioralDescription": "धोखाधड़ी पहचान के लिए उपयोगी।",
+      "activeSessions": "सक्रिय सत्र",
+      "activeSince": "सक्रिय",
+      "currentSession": "वर्तमान सत्र",
+      "endSession": "सत्र समाप्त करें",
+      "warningTitle": "महत्वपूर्ण",
+      "warningText": "इसे अक्षम करने से सुरक्षा कम होगी।"
+    }
+  },
+  "wealth": {
+    "goals": {
+      "title": "आपके लक्ष्य",
+      "education": "शिक्षा",
+      "home": "घर"
+    },
+    "cards": {
+      "savings": "बचत",
+      "investments": "निवेश",
+      "netWorth": "कुल संपत्ति"
+    },
+    "portfolio": {
+      "title": "पोर्टफोलियो"
+    },
+    "assets": {
+      "equity": "इक्विटी",
+      "fd": "एफडी",
+      "gold": "सोना",
+      "cash": "नकद"
+    }
+  },
+  "tutorial": {
+    "slide1": {
+      "title": "स्वागत है",
+      "content": "हम आपके इरादे को समझते हैं।"
+    },
+    "slide2": {
+      "title": "सुरक्षा",
+      "content": "हम असामान्य व्यवहार पहचानते हैं।"
+    },
+    "slide3": {
+      "title": "नियंत्रण",
+      "content": "लेन-देन रोकें या सहायता लें।"
+    },
+    "slide4": {
+      "title": "तत्काल",
+      "content": "फास्ट-ट्रैक उपलब्ध है।"
+    }
+  },
+  "security": {
+    "intervention": {
+      "header": "असामान्य गतिविधि",
+      "body": "यह लेन-देन अलग है:",
+      "callSupport": "कॉल करें",
+      "pauseTransaction": "रोकें",
+      "proceedAnyway": "आगे बढ़ें"
+    },
+    "riskBadge": {
+      "tooltip": {
+        "round_number_night_owl": "असामान्य राशि",
+        "otp_distress": "तेजी से OTP दर्ज",
+        "new_beneficiary_high_amount": "पहली बार उच्च राशि",
+        "legitimate_urgent_withdrawal": "तत्काल निकासी"
+      }
+    },
+    "phishingScanner": {
+      "title": "फ़िशिंग स्कैनर",
+      "description": "संदिग्ध संदेश जांचें",
+      "pasteLabel": "संदेश पेस्ट करें",
+      "placeholder": "उदाहरण संदेश",
+      "warning": "यह फ़िशिंग हो सकता है",
+      "safe": "कोई खतरा नहीं",
+      "phishingDetected": "फ़िशिंग पाया गया",
+      "noThreat": "कोई खतरा नहीं",
+      "detectedFlags": "जोखिम संकेत",
+      "tipTitle": "महत्वपूर्ण",
+      "tipText": "OTP साझा न करें"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "साइन इन करें",
+      "phone": "फ़ोन नंबर",
+      "password": "पासवर्ड",
+      "deviceTrusted": "विश्वसनीय डिवाइस",
+      "deviceNew": "नया डिवाइस",
+      "trustDevice": "डिवाइस पर भरोसा करें",
+      "untrustDevice": "हटाएं",
+      "signIn": "साइन इन",
+      "noAccount": "कोई खाता नहीं?",
+      "createAccount": "बनाएं",
+      "securityNote": "आपका डेटा सुरक्षित है"
+    },
+    "register": {
+      "title": "खाता बनाएं",
+      "subtitle": "सुरक्षित यात्रा शुरू करें",
+      "name": "नाम",
+      "phone": "फ़ोन",
+      "email": "ईमेल",
+      "password": "पासवर्ड",
+      "passwordHint": "कम से कम 8 अक्षर",
+      "confirmPassword": "पासवर्ड पुष्टि",
+      "acceptTerms": "मैं सहमत हूँ",
+      "termsLink": "शर्तें",
+      "createAccount": "खाता बनाएं",
+      "haveAccount": "पहले से खाता है?",
+      "signInHere": "साइन इन करें",
+      "securityTitle": "सुरक्षा",
+      "securityText": "हम व्यवहार आधारित सुरक्षा उपयोग करते हैं"
+    },
+    "consent": {
+      "title": "सहमति",
+      "whyNeeded": "क्यों",
+      "whyText": "धोखाधड़ी रोकने के लिए",
+      "dataSafe": "डेटा सुरक्षित",
+      "safeText": "आपका डेटा सुरक्षित है",
+      "consentText": "मैं सहमत हूँ",
+      "continue": "जारी रखें"
+    }
+  }
+}

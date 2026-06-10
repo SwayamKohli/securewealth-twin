@@ -1,0 +1,33 @@
+# ============================================================
+# Dockerfile.security
+# SecureWealth Twin — PSB Suraksha Manthan
+# Phase 3 — Security Layer Container
+#
+# Build:   docker build -f docker/Dockerfile.security -t psb-security .
+# Run:     docker run --rm psb-security
+#
+# Zero third-party dependencies — uses only Node.js built-in crypto module.
+# ============================================================
+
+FROM node:18-alpine
+
+# Security hardening: run as non-root user
+RUN addgroup -S psbsec && adduser -S psbsec -G psbsec
+
+WORKDIR /app/security
+
+# Copy the entire security module
+COPY security/ .
+
+# Install dependencies (none currently — kept for future additions)
+# If a package.json is added, this will pick it up automatically.
+RUN if [ -f package.json ]; then npm ci --omit=dev; fi
+
+# Set non-root user
+USER psbsec
+
+# Environment
+ENV NODE_ENV=production
+
+# Run the Phase 3 security test suite on container start
+CMD ["node", "tests/security_test_suite.js"]
